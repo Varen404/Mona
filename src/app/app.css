@@ -1,0 +1,148 @@
+.cadre {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 32px);
+}
+
+.heros {
+  background: var(--heros);
+  color: #fff;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-block: 18px;
+}
+header strong {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+app-choix-mois {
+  flex: 0 1 420px;
+}
+.ajouter {
+  height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  color: #18181b;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: scale 0.15s;
+}
+.ajouter:active {
+  scale: 0.97;
+}
+.heros :focus-visible {
+  outline-color: #fff;
+}
+
+.resume {
+  padding-bottom: 14px;
+  padding-top: clamp(28px, 5vw, 60px);
+}
+h1 {
+  font-weight: 700;
+}
+.phrase {
+  display: block;
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+app-nombre-anime {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.1;
+  font-size: clamp(52px, 11vw, 132px);
+  letter-spacing: -0.045em;
+}
+.resume p {
+  min-height: 64px;
+  margin-top: 8px;
+  font-size: 17px;
+}
+.mouvement {
+  display: inline-block;
+  margin-right: 20px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 48px 72px;
+  padding-top: 40px;
+}
+aside {
+  display: grid;
+  gap: 48px;
+  align-content: start;
+  padding-top: 9px;
+}
+footer {
+  padding-block: 48px 40px;
+  color: var(--fg-muted);
+  font-size: 14px;
+}
+
+dialog {
+  width: min(440px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow-overlay);
+}
+dialog app-formulaire-transaction {
+  display: block;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+dialog[open] {
+  animation: ouvrir 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes ouvrir {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@media (max-width: 860px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  header {
+    flex-wrap: wrap;
+  }
+  app-choix-mois {
+    order: 3;
+    flex: 1 0 100%;
+  }
+}
+@media (max-width: 520px) {
+  .ajouter span {
+    display: none;
+  }
+}
+
+.resume strong {
+  display: block;
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+@media (max-width: 520px) {
+  .resume p {
+    min-height: 86px;
+  }
+}

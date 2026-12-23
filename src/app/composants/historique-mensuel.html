@@ -1,0 +1,28 @@
+<h2>Les six derniers mois</h2>
+<p class="legende">
+  <span><i class="revenu"></i>Revenus</span>
+  <span><i class="depense"></i>Dépenses</span>
+</p>
+
+<div class="colonnes">
+  @for (m of service.historique(); track m.mois) {
+    <button
+      type="button"
+      [attr.aria-pressed]="m.mois === service.moisChoisi()"
+      [attr.aria-label]="
+        nomMois(m.mois) + ' : revenus ' + (m.revenus | euros) + ', dépenses ' + (m.depenses | euros)
+      "
+      (click)="service.moisChoisi.set(m.mois)"
+    >
+      <span class="barres">
+        <i class="revenu" [style.height.%]="hauteur(m.revenus)"></i>
+        <i class="depense" [style.height.%]="hauteur(m.depenses)"></i>
+      </span>
+      <span class="nom">{{ nomMois(m.mois, 'short') }}</span>
+      <span class="bulle" aria-hidden="true">
+        <span><i class="revenu"></i>{{ m.revenus | euros }}</span>
+        <span><i class="depense"></i>{{ m.depenses | euros }}</span>
+      </span>
+    </button>
+  }
+</div>

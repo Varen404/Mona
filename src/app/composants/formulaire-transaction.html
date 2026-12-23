@@ -1,0 +1,73 @@
+<h2>Ajouter une transaction</h2>
+
+<form [formGroup]="formulaire" (ngSubmit)="envoyer()" novalidate>
+  <div
+    class="type"
+    role="group"
+    aria-label="Type de transaction"
+    [class.droite]="formulaire.controls.type.value === 'revenu'"
+  >
+    @for (type of types; track type) {
+      <button
+        type="button"
+        [attr.aria-pressed]="formulaire.controls.type.value === type"
+        (click)="changerType(type)"
+      >
+        {{ type === 'depense' ? 'Dépense' : 'Revenu' }}
+      </button>
+    }
+  </div>
+
+  <label for="montant" class="grand">
+    Montant
+    <span class="saisie"
+      ><input
+        id="montant"
+        type="number"
+        placeholder="0,00"
+        inputmode="decimal"
+        min="0.01"
+        step="0.01"
+        formControlName="montant"
+      /><span aria-hidden="true">€</span></span
+    >
+    @if (enErreur('montant')) {
+      <small>Saisis un montant supérieur à 0.</small>
+    }
+  </label>
+
+  <label for="libelle">
+    Libellé
+    <input
+      id="libelle"
+      formControlName="libelle"
+      placeholder="Courses de la semaine"
+      autocomplete="off"
+    />
+    @if (enErreur('libelle')) {
+      <small>Donne un nom à la transaction.</small>
+    }
+  </label>
+
+  <label for="categorie">
+    Catégorie
+    <select id="categorie" formControlName="categorie">
+      @for (categorie of categories[formulaire.controls.type.value]; track categorie) {
+        <option [value]="categorie">{{ categorie }}</option>
+      }
+    </select>
+  </label>
+
+  <label for="date">
+    Date
+    <input id="date" type="date" formControlName="date" [min]="dateMin" [max]="dateMax" />
+    @if (enErreur('date')) {
+      <small>Choisis une date dans les six derniers mois.</small>
+    }
+  </label>
+
+  <div class="actions">
+    <button type="button" (click)="termine.emit()">Annuler</button>
+    <button class="valider" type="submit">Ajouter</button>
+  </div>
+</form>

@@ -1,0 +1,86 @@
+/* Couleurs, ombres et rayons : jetons de UI Stacks (uistacks.dev, composants gratuits, licence MIT).
+   light-dark() donne la valeur claire puis la valeur sombre. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #1a1a1a);
+  --surface: light-dark(#ffffff, #292929);
+  --subtle: light-dark(#f4f4f5, #1f1f1f);
+  --track: light-dark(#e4e4e7, #3b3b3b);
+  --track-strong: light-dark(#d4d4d8, #484848);
+  --fg: light-dark(#18181b, #ededed);
+  --fg-muted: light-dark(#535358, #aaaaaf);
+  --select: light-dark(#1e6af1, #216ef4);
+  --series-1: light-dark(#1e6af1, #4c8dff);
+  --danger-text: light-dark(#c42f35, #f06464);
+  --success-text: light-dark(#0d7a3d, #a0efc0);
+  --inverse: light-dark(#2b2b30, #e9e9ec);
+  --inverse-fg: light-dark(#ffffff, #0a0a0a);
+  --shadow-overlay:
+    0 6px 6px rgb(0 0 0 / 0.06), 0 24px 24px rgb(0 0 0 / 0.06), 0 16px 48px rgb(0 0 0 / 0.2);
+
+  --heros: color-mix(in srgb, var(--select) 84%, black);
+  --glisse: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    16px/1.5 'Schibsted Grotesk',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 2px;
+}
+
+.lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,72 @@
+<header>
+  <h2>Transactions</h2>
+  @if (categorie(); as nom) {
+    <button
+      type="button"
+      class="filtre"
+      [attr.aria-label]="'Retirer le filtre ' + nom"
+      (click)="categorie.set(null)"
+    >
+      {{ nom }}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+    </button>
+  }
+  <label class="recherche" for="recherche">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4" />
+    </svg>
+    <input
+      #champ
+      id="recherche"
+      type="search"
+      placeholder="Rechercher"
+      aria-label="Rechercher une transaction"
+      [value]="recherche()"
+      (input)="recherche.set(champ.value)"
+    />
+  </label>
+</header>
+
+<div aria-live="polite">
+  @if (service.derniereSupprimee(); as supprimee) {
+    <p class="annuler">
+      « {{ supprimee.libelle }} » supprimée.
+      <button type="button" (click)="service.annulerSuppression()">Annuler</button>
+    </p>
+  }
+</div>
+
+@for (j of jours(); track j.date) {
+  <section>
+    <h3>{{ jour(j.date) }}</h3>
+    <ul>
+      @for (t of j.transactions; track t.id) {
+        <li [class.nouvelle]="t.id === service.derniereAjoutee()">
+          <span class="libelle"
+            >{{ t.libelle }}<small>{{ t.categorie }}</small></span
+          >
+          <span class="montant" [class.revenu]="t.type === 'revenu'">
+            {{ t.type === 'revenu' ? '+' : '−' }}{{ t.centimes | euros }}
+          </span>
+          <button
+            type="button"
+            class="supprimer"
+            [attr.aria-label]="'Supprimer ' + t.libelle"
+            (click)="service.supprimer(t)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+} @empty {
+  <p class="vide">
+    {{
+      recherche() || categorie()
+        ? 'Aucune transaction ne correspond.'
+        : 'Aucune transaction ce mois-ci. Ajoute la première.'
+    }}
+  </p>
+}

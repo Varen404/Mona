@@ -1,0 +1,63 @@
+<div class="heros">
+  <header class="cadre">
+    <strong>Mona</strong>
+    <app-choix-mois />
+    <button type="button" class="ajouter" (click)="dialogue.showModal()">
+      Ajouter<span> une transaction</span>
+    </button>
+  </header>
+
+  <div class="cadre resume">
+    <h1>
+      <span class="phrase">{{ phrase() }}</span>
+      <app-nombre-anime [centimes]="absolu(solde())" [direct]="jourActif() !== null" />
+    </h1>
+    <p>
+      @if (jourActif() === null) {
+        @if (service.budgetParJour(); as budget) {
+          <strong>
+            @if (budget.joursRestants > 1) {
+              Soit {{ budget.centimes | euros }} par jour jusqu'au {{ budget.dernierJour }}
+            } @else {
+              À dépenser aujourd'hui, dernier jour du mois
+            }
+          </strong>
+        }
+        {{ bilan().revenus | euros }} gagnés, {{ bilan().depenses | euros }} dépensés{{
+          epargne()
+        }}.
+      } @else {
+        @for (t of transactionsDuJour(); track t.id) {
+          <span class="mouvement"
+            >{{ t.libelle }} {{ t.type === 'revenu' ? '+' : '−' }}{{ t.centimes | euros }}</span
+          >
+        } @empty {
+          Aucun mouvement ce jour-là.
+        }
+      }
+    </p>
+  </div>
+
+  <app-courbe-mois [(jourActif)]="jourActif" />
+</div>
+
+<main class="cadre">
+  <app-liste-transactions [(categorie)]="categorie" />
+  <aside>
+    <app-depenses-categories [(categorie)]="categorie" />
+    <app-historique-mensuel />
+  </aside>
+</main>
+
+<footer class="cadre">
+  Données d'exemple fictives.
+  @if (demo) {
+    Démo au 23 décembre 2026 : recharge la page pour repartir de zéro.
+  } @else {
+    Tes ajouts restent dans ton navigateur.
+  }
+</footer>
+
+<dialog #dialogue aria-label="Ajouter une transaction" (click)="fermerSiFond($event, dialogue)">
+  <app-formulaire-transaction (termine)="dialogue.close()" />
+</dialog>

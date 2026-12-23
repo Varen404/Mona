@@ -1,0 +1,97 @@
+.legende {
+  display: flex;
+  gap: 16px;
+  margin: 6px 0 16px;
+  font-size: 14px;
+  color: var(--fg-muted);
+}
+.legende i,
+.bulle i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.revenu {
+  background: var(--series-1);
+}
+.depense {
+  background: var(--fg);
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  height: 190px;
+}
+button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+}
+button:hover {
+  background: var(--subtle);
+}
+.barres {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+.barres i {
+  width: 12px;
+  border-radius: 6px;
+  transition: height var(--glisse);
+}
+.nom {
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--fg-muted);
+}
+[aria-pressed='true'] .nom {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.bulle {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  translate: -50% 0;
+  display: none;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--inverse);
+  color: var(--inverse-fg);
+  box-shadow: var(--shadow-overlay);
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.bulle > span {
+  display: block;
+}
+.bulle .depense {
+  background: var(--inverse-fg);
+}
+button:hover .bulle,
+button:focus-visible .bulle {
+  display: block;
+}
+button:last-child .bulle {
+  left: auto;
+  right: 0;
+  translate: none;
+}
+button:first-child .bulle {
+  left: 0;
+  translate: none;
+}

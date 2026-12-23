@@ -1,0 +1,79 @@
+:host {
+  display: block;
+}
+.dessin {
+  position: relative;
+  height: clamp(190px, 30vw, 330px);
+}
+/* 1 px de débord : sinon un liseré bleu apparaît parfois entre le dessin et la page. */
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% + 1px);
+  animation: lever 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: bottom;
+}
+.passe {
+  fill: var(--bg);
+}
+.avenir {
+  fill: var(--bg);
+  opacity: 0.28;
+}
+@keyframes lever {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.curseur {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.curseur:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+.trait {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--series-1);
+}
+.trait::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: -6px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--series-1);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.aujourdhui {
+  position: absolute;
+  padding: 0 0 6px 0;
+  translate: -50% -100%;
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.jours {
+  position: relative;
+  height: 28px;
+  background: var(--bg);
+  color: var(--fg-muted);
+  font-size: 13px;
+}
+.jours span {
+  position: absolute;
+  top: 4px;
+  translate: -50% 0;
+  font-variant-numeric: tabular-nums;
+}

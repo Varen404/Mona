@@ -1,0 +1,48 @@
+@let actif = jourActif();
+
+<div class="dessin">
+  <!-- Recréé à chaque mois, ce qui relance l'animation d'apparition. -->
+  @for (cle of [mois()]; track cle) {
+    <svg
+      [attr.viewBox]="'0 0 ' + nombreJours() + ' 100'"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path class="avenir" [attr.d]="avenir()" />
+      <path class="passe" [attr.d]="passe()" />
+    </svg>
+  }
+
+  @if (actif !== null) {
+    <i class="trait" [style.left.%]="x(actif)" [style.top.%]="y(soldes()[actif - 1])"></i>
+  } @else if (enCours()) {
+    <span
+      class="aujourdhui"
+      [style.left.%]="x(soldes().length)"
+      [style.top.%]="y(soldes()[soldes().length - 1])"
+      >aujourd'hui</span
+    >
+  }
+
+  <div
+    class="curseur"
+    role="slider"
+    tabindex="0"
+    aria-label="Argent restant, jour par jour"
+    aria-valuemin="1"
+    [attr.aria-valuemax]="soldes().length"
+    [attr.aria-valuenow]="actif ?? soldes().length"
+    [attr.aria-valuetext]="texte(actif ?? soldes().length)"
+    (pointermove)="suivre($event)"
+    (pointerdown)="suivre($event)"
+    (pointerleave)="jourActif.set(null)"
+    (blur)="jourActif.set(null)"
+    (keydown)="clavier($event)"
+  ></div>
+</div>
+
+<div class="jours" aria-hidden="true">
+  @for (jour of reperes(); track jour) {
+    <span [style.left.%]="x(jour)">{{ jour }}</span>
+  }
+</div>
